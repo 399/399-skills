@@ -1,0 +1,7 @@
+{
+  "name": "gpt-with-taste-zcode",
+  "version": "0.2.0",
+  "description": "ZCode 原生 Taste 增强：保留全局完整 Main，提供角色感知事件提醒、显式子 Agent 委派和离线自检。",
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json"
+}

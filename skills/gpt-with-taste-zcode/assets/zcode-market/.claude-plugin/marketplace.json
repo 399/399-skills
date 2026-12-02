@@ -1,0 +1,15 @@
+{
+  "name": "taste-zcode",
+  "plugins": [
+    {
+      "name": "gpt-with-taste-zcode",
+      "source": "./plugins/gpt-with-taste-zcode",
+      "version": "0.2.0",
+      "description": "GPT with Taste for ZCode: complete upstream prompts, Main setup, event reminders and explicit delegation.",
+      "displayName": "GPT with Taste for ZCode",
+      "displayName_i18n": { "zh-CN": "GPT with Taste · ZCode 适配" },
+      "description_i18n": { "zh-CN": "保留完整上游原文，支持首次配置、主 Agent 事件提醒和显式子任务委派。" },
+      "category": "productivity"
+    }
+  ]
+}

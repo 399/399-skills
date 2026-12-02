@@ -1,0 +1,30 @@
+name: Test portable ZCode adapter
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run isolated tests
+        working-directory: plugins/gpt-with-taste-zcode
+        run: node --test
+      - name: Check package without user configuration
+        run: node plugins/gpt-with-taste-zcode/scripts/doctor.mjs --package-only
+      - name: Check release tree
+        run: node scripts/release.mjs check

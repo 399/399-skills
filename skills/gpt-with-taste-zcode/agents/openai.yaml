@@ -1,0 +1,4 @@
+interface:
+  display_name: "GPT with Taste · ZCode"
+  short_description: "完整 Taste 指导、首次配置、显式委派与 ZCode 自动提醒入口"
+  default_prompt: "Use $gpt-with-taste-zcode to select the right Taste workflow, preserve the complete upstream prompts, and respect setup permissions."

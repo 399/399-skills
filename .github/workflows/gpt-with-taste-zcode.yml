@@ -1,0 +1,42 @@
+name: GPT with Taste ZCode skill
+
+on:
+  push:
+    paths:
+      - 'skills/gpt-with-taste-zcode/**'
+      - '.claude-plugin/marketplace.json'
+      - '.github/workflows/gpt-with-taste-zcode.yml'
+      - 'tests/test_gpt_with_taste_zcode.mjs'
+  pull_request:
+    paths:
+      - 'skills/gpt-with-taste-zcode/**'
+      - '.claude-plugin/marketplace.json'
+      - '.github/workflows/gpt-with-taste-zcode.yml'
+      - 'tests/test_gpt_with_taste_zcode.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Test bundled adapter
+        working-directory: skills/gpt-with-taste-zcode/assets/zcode-market/plugins/gpt-with-taste-zcode
+        run: node --test
+      - name: Test collection integration
+        run: node --test tests/test_gpt_with_taste_zcode.mjs
+      - name: Check bundled package without user setup
+        run: node skills/gpt-with-taste-zcode/assets/zcode-market/plugins/gpt-with-taste-zcode/scripts/doctor.mjs --package-only
+      - name: Check public resource tree
+        run: node skills/gpt-with-taste-zcode/assets/zcode-market/scripts/release.mjs check
