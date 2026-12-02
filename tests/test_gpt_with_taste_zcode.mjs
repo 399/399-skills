@@ -43,7 +43,7 @@ test('root ZCode market resolves to the complete bundled plugin', async () => {
 test('bundle retains its standalone market and public release audit', async () => {
   const report = await verifyRelease(bundle);
   assert.equal(report.ok, true, JSON.stringify(report.failures));
-  assert.equal(report.version, '0.2.0');
+  assert.equal(report.version, '0.2.1');
   assert.equal(report.files.length, 32);
   assert.equal(report.published, false);
 });

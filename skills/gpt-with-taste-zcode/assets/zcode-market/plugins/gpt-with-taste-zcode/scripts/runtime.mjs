@@ -3,6 +3,7 @@ import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setTimeout as delay } from 'node:timers/promises';
 
 export const pluginRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const supportedEvents = ['SessionStart', 'UserPromptSubmit', 'PostToolUse'];
@@ -58,11 +59,36 @@ async function readRole(directory, session) {
   }
 }
 
+const jsonWrites = new Map();
+
 export async function atomicJson(path, value) {
-  await mkdir(dirname(path), { recursive: true, mode: 0o700 });
-  const temp = `${path}.${process.pid}.${randomUUID()}.tmp`;
-  await writeFile(temp, JSON.stringify(value) + '\n', { mode: 0o600, flag: 'wx' });
-  await rename(temp, path);
+  const key = resolve(path);
+  const previous = jsonWrites.get(key) ?? Promise.resolve();
+  const write = previous.catch(() => {}).then(async () => {
+    await mkdir(dirname(path), { recursive: true, mode: 0o700 });
+    const temp = `${path}.${process.pid}.${randomUUID()}.tmp`;
+    try {
+      await writeFile(temp, JSON.stringify(value) + '\n', { mode: 0o600, flag: 'wx' });
+      for (let attempt = 0; ; attempt++) {
+        try {
+          await rename(temp, path);
+          break;
+        } catch (error) {
+          // Windows can briefly deny replacement while another process holds the file.
+          if (process.platform !== 'win32' || !['EPERM', 'EACCES', 'EBUSY'].includes(error.code) || attempt >= 5) throw error;
+          await delay(10 * 2 ** attempt);
+        }
+      }
+    } finally {
+      await rm(temp, { force: true });
+    }
+  });
+  jsonWrites.set(key, write);
+  try {
+    await write;
+  } finally {
+    if (jsonWrites.get(key) === write) jsonWrites.delete(key);
+  }
 }
 
 export async function resolveRole(input, identity, config, directory) {

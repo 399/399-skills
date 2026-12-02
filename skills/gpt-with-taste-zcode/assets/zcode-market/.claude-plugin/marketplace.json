@@ -4,7 +4,7 @@
     {
       "name": "gpt-with-taste-zcode",
       "source": "./plugins/gpt-with-taste-zcode",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "GPT with Taste for ZCode: complete upstream prompts, Main setup, event reminders and explicit delegation.",
       "displayName": "GPT with Taste for ZCode",
       "displayName_i18n": { "zh-CN": "GPT with Taste · ZCode 适配" },

@@ -1,4 +1,4 @@
-# GPT with Taste for ZCode · 0.2.0
+# GPT with Taste for ZCode · 0.2.1
 
 本插件保留完整上游提示词，提供 Main 首次配置、主 Agent 事件提醒与显式 Sub 委派。GitHub 市场名为 `taste-zcode`，插件完整 ID 为 `gpt-with-taste-zcode@taste-zcode`。
 

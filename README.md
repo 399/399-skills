@@ -80,7 +80,7 @@
 
 需要 ZCode 每次用户输入自动提醒时，再在 **插件市场 → 添加 → 添加插件市场** 输入 `399/399-skills` 或仓库根地址，核对市场名 `taste-zcode`，在 **个人 / Personal** 安装 `gpt-with-taste-zcode@taste-zcode`。新建任务选择 `taste-setup`，先只读检查，再按授权备份合并完整 Main，最后用新的任务验收实际 Hook 与模型请求。自动 Hooks 要求 ZCode 实际进程可找到 Node.js 22+，无需 npm 安装，但不是零运行时依赖。
 
-完整 0.2.0 发行源码、70 项配套测试、文档与许可保留在 `skills/gpt-with-taste-zcode/assets/zcode-market/`；发行包内的命令以该目录为根。当前已验证显式完整 Sub 和提醒传递，Explore child 自动 Hooks 未触发，后台完成自动提醒不支持，不能把 Skill 入口等同于全自动子 Agent 插件。
+完整 0.2.1 发行源码、72 项配套测试、文档与许可保留在 `skills/gpt-with-taste-zcode/assets/zcode-market/`；发行包内的命令以该目录为根。当前已验证显式完整 Sub 和提醒传递，Explore child 自动 Hooks 未触发，后台完成自动提醒不支持，不能把 Skill 入口等同于全自动子 Agent 插件。
 
 早期 dev 市场用户先禁用 `gpt-with-taste-zcode@dev-taste-zcode` 再安装此市场版，避免双重提醒；相同 Main 不重复追加。插件卸载与 Main 移除是独立操作。若条目仍在 PR 中，应指定安装器支持的实际分支 ref，或下载该分支并添加本地仓库根；默认 main 入口在合并后生效，不使用 `/tree/...` 网页作为市场源。
 

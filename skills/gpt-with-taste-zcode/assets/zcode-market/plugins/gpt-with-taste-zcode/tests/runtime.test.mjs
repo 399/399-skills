@@ -4,7 +4,7 @@ import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/pr
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { claimEvent, explicitSteerMarker, handleHook, pluginRoot, configuredRole, loadConfig, receiptLeaseMs } from '../scripts/runtime.mjs';
+import { atomicJson, claimEvent, explicitSteerMarker, handleHook, pluginRoot, configuredRole, loadConfig, receiptLeaseMs } from '../scripts/runtime.mjs';
 import { inspectPlugin } from '../scripts/doctor.mjs';
 
 async function fixture(t) {
@@ -55,6 +55,25 @@ async function allText(directory) {
   }
   return text;
 }
+
+test('atomic state writes serialize the same destination and leave no temporary files', async t => {
+  const { temp } = await fixture(t);
+  const path = join(temp, 'record.json');
+  await Promise.all(Array.from({ length: 32 }, (_, sequence) => atomicJson(path, { sequence })));
+  assert.deepEqual(JSON.parse(await readFile(path, 'utf8')), { sequence: 31 });
+  assert.deepEqual(await readdir(temp), ['record.json']);
+});
+
+test('a failed atomic write cleans its temporary file and does not poison the queue', async t => {
+  const { temp } = await fixture(t);
+  const path = join(temp, 'record.json');
+  await mkdir(path);
+  await assert.rejects(atomicJson(path, { sequence: 0 }));
+  assert.deepEqual(await readdir(temp), ['record.json']);
+  await rm(path, { recursive: true });
+  await atomicJson(path, { sequence: 1 });
+  assert.deepEqual(JSON.parse(await readFile(path, 'utf8')), { sequence: 1 });
+});
 
 test('Main user input emits the exact complete user-steer and never Main', async t => {
   const { options } = await fixture(t);

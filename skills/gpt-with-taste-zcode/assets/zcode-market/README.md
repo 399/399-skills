@@ -2,7 +2,7 @@
 
 把完整的 [GPT with Taste](https://github.com/NB-Corp/gpt-with-taste) 行为指令接入 ZCode，并提供首次配置、主 Agent 事件提醒和显式子 Agent 委派。
 
-**版本：0.2.0。** 插件名 `gpt-with-taste-zcode`，GitHub 市场名 `taste-zcode`，完整插件 ID 为 **`gpt-with-taste-zcode@taste-zcode`**。
+**版本：0.2.1。** 插件名 `gpt-with-taste-zcode`，GitHub 市场名 `taste-zcode`，完整插件 ID 为 **`gpt-with-taste-zcode@taste-zcode`**。
 
 ## 安装前需要知道
 

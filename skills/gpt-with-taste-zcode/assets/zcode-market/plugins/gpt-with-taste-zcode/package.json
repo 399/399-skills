@@ -1,6 +1,6 @@
 {
   "name": "gpt-with-taste-zcode",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "Local ZCode adapter for the unmodified GPT with Taste recipe",
