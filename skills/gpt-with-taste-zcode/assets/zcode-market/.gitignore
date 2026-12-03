@@ -1,0 +1,15 @@
+/.zcode/
+/.agents/
+/AGENTS.md
+/plugins/marketplace.json
+/dist/
+/node_modules/
+**/node_modules/
+.env
+.env.*
+*.log
+*.jsonl
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db

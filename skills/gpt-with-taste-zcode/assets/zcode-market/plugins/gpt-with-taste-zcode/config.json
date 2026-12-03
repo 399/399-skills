@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "agentRoles": {
+    "$missing": "main",
+    "zcode-Explore": "sub",
+    "zcode-general-purpose": "sub"
+  },
+  "diagnostics": true
+}

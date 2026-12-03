@@ -1,0 +1,3 @@
+# Keep the entry and adapter text portable without rewriting upstream bytes.
+* text eol=lf
+assets/zcode-market/plugins/gpt-with-taste-zcode/upstream/** -text

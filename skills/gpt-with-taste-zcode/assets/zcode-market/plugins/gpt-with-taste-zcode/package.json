@@ -1,0 +1,12 @@
+{
+  "name": "gpt-with-taste-zcode",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "description": "Local ZCode adapter for the unmodified GPT with Taste recipe",
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/doctor.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
