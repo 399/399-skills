@@ -1,0 +1,1 @@
+This WorkBuddy adaptation bundles only six generated instruction files from NB-Corp/gpt-with-taste at commit f4b569274a16cbf0268e802620dd863f44efcefd. The complete upstream LICENSE and NOTICE are retained under upstream/ for attribution. Upstream NOTICE references assets and source files that are not redistributed in this plugin (including web fonts and TOML overlay code).

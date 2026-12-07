@@ -1,0 +1,11 @@
+{
+  "name": "taste-workbuddy-local",
+  "plugins": [
+    {
+      "name": "gpt-with-taste-workbuddy",
+      "description": "GPT with Taste WorkBuddy Code adaptation",
+      "source": "./",
+      "version": "1.0.0"
+    }
+  ]
+}

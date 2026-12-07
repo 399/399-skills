@@ -18,6 +18,7 @@
 | [`normalize-recipe`](skills/normalize-recipe/) | 将视频总结、图文教程、转录稿或零散烹饪笔记整理为规范的 Obsidian 食谱 |
 | [`scrapling`](skills/scrapling/) | 基于 Scrapling 框架的网页抓取能力——支持静态页面、隐身模式（绕过 Cloudflare）、动态 JS 渲染、多页爬虫 |
 | [`gpt-with-taste-zcode`](skills/gpt-with-taste-zcode/) | 完整 Taste Main/Sub 指导、首次配置和显式委派；附完整 ZCode 插件资源，自动提醒需额外安装原生插件 |
+| [`gpt-with-taste-workbuddy`](skills/gpt-with-taste-workbuddy/) | WorkBuddy 版 Taste：主代理用户输入自动提醒，子代理与协作者显式传递完整 Steer；附可安装插件资源 |
 
 `article-to-obsidian` 和 `neo-xhs-complete-read` 需要已连接的 BrowserOS neo 及其 `browseros-neo` Skill。建议一起安装这两个 Skill：前者负责整理与入库，后者提供小红书完整读取流程。图片辅助脚本使用 Pillow 完整解码校验，并使用 macOS 的 `sips` 生成预览；其他系统需使用可用的本地图像处理工具。采集目录由用户提供，最终只同步笔记和必要配图。当前范围为正文、静态配图及网页可见评论；Live Photo 等仅阅读静态画面，动态流和声音暂不分析。单篇采集通过不代表未触发的失败重试等路径已在线验证。
 
@@ -69,18 +70,25 @@
 
 ### GPT with Taste 的两种入口
 
-普通 Skill 安装器使用：
+ZCode 版普通 Skill 安装器使用：
 
 ```text
 仓库：399/399-skills
 路径：skills/gpt-with-taste-zcode
 ```
 
+WorkBuddy 版普通 Skill 安装器使用：
+
+```text
+仓库：399/399-skills
+路径：skills/gpt-with-taste-workbuddy
+```
+
 选择 `gpt-with-taste-zcode` 后，可以在当前任务中加载完整 Main、按明确授权配置持久 Main，或显式传入完整 Sub 委派；加载 Skill 本身不自动写全局规则、创建子 Agent 或安装 Hooks。首次使用、权限边界和检查步骤直接记录在该条目的 `SKILL.md`，没有另外维护 Skill README。
 
 需要 ZCode 每次用户输入自动提醒时，再在 **插件市场 → 添加 → 添加插件市场** 输入 `399/399-skills` 或仓库根地址，核对市场名 `taste-zcode`，在 **个人 / Personal** 安装 `gpt-with-taste-zcode@taste-zcode`。新建任务选择 `taste-setup`，先只读检查，再按授权备份合并完整 Main，最后用新的任务验收实际 Hook 与模型请求。自动 Hooks 要求 ZCode 实际进程可找到 Node.js 22+，无需 npm 安装，但不是零运行时依赖。
 
-完整 0.2.1 发行源码、72 项配套测试、文档与许可保留在 `skills/gpt-with-taste-zcode/assets/zcode-market/`；发行包内的命令以该目录为根。当前已验证显式完整 Sub 和提醒传递，Explore child 自动 Hooks 未触发，后台完成自动提醒不支持，不能把 Skill 入口等同于全自动子 Agent 插件。
+完整 0.2.1 ZCode 发行源码、72 项配套测试、文档与许可保留在 `skills/gpt-with-taste-zcode/assets/zcode-market/`；WorkBuddy 版 1.0.0 发行包保留在 `skills/gpt-with-taste-workbuddy/assets/workbuddy-market/`。WorkBuddy 已验证主代理 `UserPromptSubmit` 自动提醒；子代理、协作者和后台完成提醒走显式技能路径，不能把 Skill 入口等同于任意多 Bot 入口都自动覆盖。
 
 早期 dev 市场用户先禁用 `gpt-with-taste-zcode@dev-taste-zcode` 再安装此市场版，避免双重提醒；相同 Main 不重复追加。插件卸载与 Main 移除是独立操作。若条目仍在 PR 中，应指定安装器支持的实际分支 ref，或下载该分支并添加本地仓库根；默认 main 入口在合并后生效，不使用 `/tree/...` 网页作为市场源。
 

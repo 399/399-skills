@@ -1,0 +1,8 @@
+{
+  "name": "gpt-with-taste-workbuddy",
+  "version": "1.0.0",
+  "description": "GPT with Taste for WorkBuddy Code: user-input steering and explicit delegation",
+  "author": "WorkBuddy adaptation; upstream NB-Corp",
+  "repository": "https://github.com/NB-Corp/gpt-with-taste",
+  "license": "MIT"
+}

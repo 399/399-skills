@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/NB-Corp/gpt-with-taste",
+  "commit": "f4b569274a16cbf0268e802620dd863f44efcefd",
+  "version": "2.1.0",
+  "files": ["dist/codex/main.md", "dist/codex/sub.md", "dist/codex/independent.md", "dist/codex/user-steer.md", "dist/codex/sub-steer.md", "dist/codex/agent-steer.md", "LICENSE", "NOTICE"],
+  "license": "MIT",
+  "note": "Bundled original files are copied byte-for-byte from the pinned upstream revision. No runtime downloads."
+}
